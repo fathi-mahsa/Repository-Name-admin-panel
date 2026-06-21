@@ -1,0 +1,70 @@
+/* !Tailwind */
+@import "tailwindcss";
+
+/* !Root Variables */
+:root {
+  --color-text: #212121;
+  --color-bg: #eeeeee;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* !HTML & Body */
+html {
+  font-size: 62.5%;
+}
+body {
+  color: var(--color-text);
+  background: var(--color-bg);
+  margin: 0;
+  line-height: 1.5;
+  font-size: 1.4rem;
+  font-family: var(--font-dana), sans-serif;
+}
+
+/* !Base Reset */
+*,
+*::before,
+*::after {
+  margin: 0;
+  box-sizing: border-box;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+img,
+picture,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ! Login Gradient */
+.login--gradient {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to left, #ffdeceda, #f7ece7, #ecf0f1);
+}
+
+/* ! Login Bakground Gradient */
+.login--gradient {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to left, #ffdeceda, #f7ece7, #ecf0f1);
+}
