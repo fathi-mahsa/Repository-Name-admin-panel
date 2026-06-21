@@ -23,11 +23,7 @@ export default function RootLayout({
       <body>
         <Providers>
           {children}
-          <ToastContainer
-            position="top-right"
-            autoClose={2000}
-            theme="light"
-          />
+          <ToastContainer position="top-right" autoClose={2000} theme="light" />
         </Providers>
       </body>
     </html>

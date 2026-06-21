@@ -93,7 +93,7 @@ function LoginForm() {
             refetch();
           }
         },
-      }
+      },
     );
   };
 
@@ -132,7 +132,7 @@ function LoginForm() {
                 "phoneNoError",
                 digits.length > 11
                   ? "تعداد ارقام شماره موبایل بیش از حد مجاز است"
-                  : ""
+                  : "",
               );
             }}
             error={state.phoneNoError}

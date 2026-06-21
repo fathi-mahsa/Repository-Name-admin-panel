@@ -19,14 +19,16 @@ interface GeneralFormProps {
 
 function GeneralForm({ formState, setFormState }: GeneralFormProps) {
   const { mutate: printerM, data: printerD } = usePrinter();
-  const printers: { name: string; id: number }[] = printerD?.result.items ?? [];
+  const printers: { name: string; id: number }[] =
+    printerD?.result?.items ?? [];
   const { mutate: unitM, data: unitD } = useUnits();
-  const units: { name: string; id: number }[] = unitD?.result.items ?? [];
+  const units: { name: string; id: number }[] = unitD?.result?.items ?? [];
   const { mutate: categoryM, data: categoryD } = useCategory();
   const categories: { name: string; id: number }[] =
-    categoryD?.result.items ?? [];
+    categoryD?.result?.items ?? [];
   const { mutate: toppingM, data: toppingD } = useToppings();
-  const toppings: { name: string; id: number }[] = toppingD?.result.items ?? [];
+  const toppings: { name: string; id: number }[] =
+    toppingD?.result?.items ?? [];
 
   useEffect(() => {
     printerM({
@@ -78,10 +80,10 @@ function GeneralForm({ formState, setFormState }: GeneralFormProps) {
         const price = Math.max(key === "price" ? value : prev.price, 0);
         const percent = Math.min(
           Math.max(
-            key === "discountPercent" ? value : prev.discountPercent ?? 0,
-            0
+            key === "discountPercent" ? value : (prev.discountPercent ?? 0),
+            0,
           ),
-          100
+          100,
         );
 
         const discountPrice =
@@ -93,8 +95,8 @@ function GeneralForm({ formState, setFormState }: GeneralFormProps) {
           key === "discountPercent"
             ? percent
             : price === 0
-            ? 0
-            : Math.min(Math.round((discountPrice / price) * 100), 100);
+              ? 0
+              : Math.min(Math.round((discountPrice / price) * 100), 100);
 
         return {
           ...prev,
@@ -224,7 +226,7 @@ function GeneralForm({ formState, setFormState }: GeneralFormProps) {
             updateSelectValue(
               setFormState,
               "packagingCost",
-              Number(e.target.value.replace(/,/g, ""))
+              Number(e.target.value.replace(/,/g, "")),
             )
           }
         />
@@ -236,7 +238,7 @@ function GeneralForm({ formState, setFormState }: GeneralFormProps) {
             updateSelectValue(
               setFormState,
               "buyPrice",
-              Number(e.target.value.replace(/,/g, ""))
+              Number(e.target.value.replace(/,/g, "")),
             )
           }
         />
@@ -248,7 +250,7 @@ function GeneralForm({ formState, setFormState }: GeneralFormProps) {
             updateSelectValue(
               setFormState,
               "taxPercent",
-              Number(e.target.value.replace(/,/g, ""))
+              Number(e.target.value.replace(/,/g, "")),
             )
           }
         />
